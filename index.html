@@ -579,8 +579,8 @@
     }
   
     /* === V123 : entree Telecharger l'application dans le menu deroulant + panneau guide === */
-    html.ios-standalone #installMenuLink { display: none !important; }
-    @media (display-mode: standalone) { #installMenuLink { display: none !important; } }
+    html.ios-standalone .install-app-link { display: none !important; }
+    @media (display-mode: standalone) { .install-app-link { display: none !important; } }
     #installPanel { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; background: rgba(2,8,22,0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 20px; }
     #installPanel.open { display: flex; }
     .install-card { width: min(92vw, 400px); background: rgba(4,18,46,0.94); border: 1px solid rgba(185,125,41,0.55); border-radius: 18px; padding: 22px 20px 16px; color: #ffffff; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,0.5); }
@@ -604,8 +604,11 @@
     <a href="https://shaderadio.myspreadshop.net/" target="_blank" class="menu-link" onclick="return openGame(event, 'https://shaderadio.myspreadshop.net/');">
       <i class="fas fa-shopping-basket"></i> NOTRE BOUTIQUE
     </a>
-    <a href="javascript:void(0)" class="menu-link" id="installMenuLink" onclick="installRadioApp(); closeMenu();">
-      <i class="fas fa-download"></i> Télécharger l'application
+    <a href="/ShadeRadio-Android.apk" download class="menu-link install-app-link" onclick="closeMenu();">
+      <i class="fab fa-android"></i> App pour Android
+    </a>
+    <a href="javascript:void(0)" class="menu-link install-app-link" onclick="installIphoneApp(); closeMenu();">
+      <i class="fab fa-apple"></i> App pour iPhone
     </a>
     <a href="javascript:void(0)" class="menu-link" onclick="closeMenu(); var m='shaderadiolive'; var d='gmail.com'; window.location='mailto:'+m+'@'+d+'?subject=DEMANDE%20DE%20PUB'">
       <i class="fas fa-ad"></i> Demande de pub
@@ -1330,18 +1333,8 @@
     var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var isInApp = /instagram|fban|fbav|fbios|musical_ly|tiktok|snapchat/i.test(ua);
     function openPanel(html){ if (!panel || !steps) return; steps.innerHTML = html; panel.classList.add('open'); }
-    window.installRadioApp = function(){
-      if (deferredPrompt) {
-        var p = deferredPrompt; deferredPrompt = null;
-        p.prompt();
-        if (p.userChoice) p.userChoice.catch(function(){});
-        return;
-      }
-      if (isIOS) {
-        openPanel("Voici comment installer Shade Radio sur ton iPhone :<br><br>1. Ouvre <b>shaderadio.fr</b> dans <b>Safari</b>.<br>2. Touche le bouton <b>Partager</b> (le carré avec la flèche vers le haut).<br>3. Fais défiler la liste et touche <b>« Sur l'écran d'accueil »</b>.<br>4. Touche <b>« Ajouter »</b> : l'icône Shade Radio apparaîtra sur ton écran d'accueil, en plein écran.");
-        return;
-      }
-      openPanel("Pour installer Shade Radio sur ton écran d'accueil : ouvre le menu de ton navigateur (les <b>trois points</b> en haut à droite), puis touche <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.");
+    window.installIphoneApp = function(){
+      openPanel("Voici comment installer Shade Radio sur ton iPhone :<br><br>1. Ouvre <b>shaderadio.fr</b> dans <b>Safari</b>.<br>2. Touche le bouton <b>Partager</b> (le carré avec la flèche vers le haut).<br>3. Fais défiler la liste et touche <b>« Sur l'écran d'accueil »</b>.<br>4. Touche <b>« Ajouter »</b> : l'icône Shade Radio apparaîtra sur ton écran d'accueil, en plein écran, comme une application.");
     };
     if (closeBtn) closeBtn.addEventListener('click', function(){ panel.classList.remove('open'); });
     if (panel) panel.addEventListener('click', function(e){ if (e.target === panel) panel.classList.remove('open'); });
